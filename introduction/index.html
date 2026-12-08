@@ -5,37 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Gabrielle Angela Veridiano">
   <title>Gab's Personal Profile</title>
-  <link rel="stylesheet" href="css/css-grid.css?version=0.4">
+  <link rel="stylesheet" href="css/css-grid.css?version=0.7">
 </head>
 <body>
 
-  <div class="layout">
-
-    <aside class="sidebar">
-      <header id="header">
-        <img src="images/hanni.jpg" alt="Gabrielle Angela Veridiano" class="profile-pic">
-        <h1>Personal Profile Web Page</h1>
-        <h2>Gabrielle Angela Veridiano</h2>
-        <h3>Hi!~ You can call me Gab :]</h3>
-      </header>
-
+  <header class="topbar" id="header">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">Gab</a>
       <nav id="navigation" aria-label="Page sections">
-        <div class="container">
-          <a href="#education">Education</a>
-          <a href="#hobbies">Hobbies</a>
-          <a href="#gallery">Gallery</a>
-          <a href="#experience">IT Experience</a>
-          <a href="#resources">Resources</a>
-        </div>
+        <a href="#education">Education</a>
+        <a href="#hobbies">Hobbies</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#experience">IT Experience</a>
+        <a href="#resources">Resources</a>
+        <button class="theme-toggle" id="themeToggle" type="button">Dark mode</button>
       </nav>
+    </div>
+  </header>
 
-      <button class="theme-toggle" id="themeToggle" type="button">Dark mode</button>
-    </aside>
+  <section class="hero" id="top">
+    <img src="images/hanni.jpg" alt="Gabrielle Angela Veridiano" class="profile-pic">
+    <p class="hero-label">Personal Profile Web Page</p>
+    <h1>Gabrielle Angela Veridiano</h1>
+    <p class="hero-greeting">Hi!~ You can call me Gab :]</p>
+    <div class="hero-buttons">
+      <a href="#gallery" class="btn btn-solid">See my gallery</a>
+      <a href="#resources" class="btn btn-outline">Learning resources</a>
+    </div>
+  </section>
 
-    <main>
+  <main>
 
-      <section id="education">
-        <h4>Education / Achievements</h4>
+    <section class="band" id="education">
+      <div class="container">
+        <h2>Education / Achievements</h2>
         <div class="table-wrap">
           <table>
             <tr>
@@ -55,10 +58,12 @@
             </tr>
           </table>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="hobbies">
-        <h4>Hobbies &amp; Interests</h4>
+    <section class="band alt" id="hobbies">
+      <div class="container">
+        <h2>Hobbies &amp; Interests</h2>
         <div class="hobby-list">
           <div>Watch movies/series/youtube</div>
           <div>Play video games</div>
@@ -66,41 +71,55 @@
           <div>Collect cards (pokemon, lorcana, league of legends)</div>
           <div>Geek about the fandoms I'm in</div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="gallery">
-        <h4>Picture Gallery</h4>
+    <section class="band" id="gallery">
+      <div class="container">
+        <h2>Picture Gallery</h2>
         <div class="grid-container">
-          <img src="images/jason.jpg" alt="Jason Todd">
-          <img src="images/claire.jpg" alt="Claire Redfield">
-          <img src="images/george.jpg" alt="George Harrison">
-          <img src="images/olivia.jpg" alt="Olivia Rodrigo">
+          <figure>
+            <img src="images/jason.jpg" alt="Jason Todd">
+            <figcaption>Jason Todd</figcaption>
+          </figure>
+          <figure>
+            <img src="images/claire.jpg" alt="Claire Redfield">
+            <figcaption>Claire Redfield</figcaption>
+          </figure>
+          <figure>
+            <img src="images/george.jpg" alt="George Harrison">
+            <figcaption>George Harrison</figcaption>
+          </figure>
+          <figure>
+            <img src="images/olivia.jpg" alt="Olivia Rodrigo">
+            <figcaption>Olivia Rodrigo</figcaption>
+          </figure>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <div class="two-col-grid">
-
-        <section id="experience">
-          <h4>IT Experience</h4>
+    <section class="band alt small" id="experience">
+      <div class="container">
+        <h2>IT Experience</h2>
+        <div class="card center-card">
           <ul>
             <li>Currently learning HTML, CSS, and GitHub</li>
           </ul>
-        </section>
-
-        <section id="resources">
-          <h4>Learning Resources</h4>
-          <ul>
-            <li><a href="https://www.w3schools.com/html/html_intro.asp" target="_blank" rel="noopener">W3Schools HTML Tutorial</a></li>
-            <li><a href="https://github.com/silvermiszt/webprog-CF251-html-lessons" target="_blank" rel="noopener">My GitHub</a></li>
-          </ul>
-        </section>
-
+        </div>
       </div>
+    </section>
 
+    <section class="band small" id="resources">
+      <div class="container">
+        <h2>Learning Resources</h2>
+        <ul class="link-row">
+          <li><a href="https://www.w3schools.com/html/html_intro.asp" target="_blank" rel="noopener">W3Schools HTML Tutorial</a></li>
+          <li><a href="https://github.com/silvermiszt/webprog-CF251-html-lessons" target="_blank" rel="noopener">My GitHub</a></li>
+        </ul>
+      </div>
+    </section>
 
-    </main>
-
-  </div>
+  </main>
 
   <button class="to-top" id="toTop" type="button" aria-label="Back to top">&uarr;</button>
 
