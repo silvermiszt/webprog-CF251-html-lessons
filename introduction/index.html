@@ -1,133 +1,559 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="bnd">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="author" content="Gabrielle Angela Veridiano">
-  <title>Gab's Personal Profile</title>
-  <link rel="stylesheet" href="css/css-grid.css?version=0.7">
+  <title>Gab's Home</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <header class="topbar" id="header">
-    <div class="container topbar-inner">
-      <a href="#top" class="brand">Gab</a>
-      <nav id="navigation" aria-label="Page sections">
-        <a href="#education">Education</a>
-        <a href="#hobbies">Hobbies</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#experience">IT Experience</a>
-        <a href="#resources">Resources</a>
-        <button class="theme-toggle" id="themeToggle" type="button">Dark mode</button>
-      </nav>
+  <header class="topbar">
+    <nav class="nav-inner">
+      <a class="brand" href="#top">Gab ★</a>
+      <ul class="nav-links">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#guestbook">Guestbook</a></li>
+        <li><a href="#survey">Survey</a></li>
+      </ul>
+      <button id="theme-btn" class="btn-pill" type="button">Theme: BND</button>
+    </nav>
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>♪ who's there? welcome to gab's home ✦ take my quick quiz ✦ click the things around the porch ✦ drop a letter in the mailbox ✦ ♪ who's there? welcome to gab's door ✦ take my quick quiz ✦</span>
+      </div>
     </div>
   </header>
 
-  <section class="hero" id="top">
-    <img src="images/hanni.jpg" alt="Gabrielle Angela Veridiano" class="profile-pic">
-    <p class="hero-label">Personal Profile Web Page</p>
-    <h1>Gabrielle Angela Veridiano</h1>
-    <p class="hero-greeting">Hi!~ You can call me Gab :]</p>
-    <div class="hero-buttons">
-      <a href="#gallery" class="btn btn-solid">See my gallery</a>
-      <a href="#resources" class="btn btn-outline">Learning resources</a>
-    </div>
-  </section>
+  <main id="app">
 
-  <main>
+    <section id="top" class="hero">
 
-    <section class="band" id="education">
-      <div class="container">
-        <h2>Education / Achievements</h2>
-        <div class="table-wrap">
-          <table>
-            <tr>
-              <th>Level</th>
-              <th>School</th>
-              <th>Course/Strand</th>
-            </tr>
-            <tr>
-              <td>College</td>
-              <td>Asia Pacific College</td>
-              <td>BS in Computer Science with Specialization in Cybersecurity and Forensics</td>
-            </tr>
-            <tr>
-              <td>Senior High School</td>
-              <td>Pasay City National Science High School</td>
-              <td>STEM</td>
-            </tr>
-          </table>
+      <div class="hero-grid">
+        
+        <div class="window hero-window">
+          <div class="window-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="window-title">gab_home.exe</span>
+            <span class="y2k-badge">WHO'S THERE?</span>
+          </div>
+          <div class="y2k-urlbar" aria-hidden="true">
+            <span>↻</span>
+            <span class="y2k-url-pill">https://gab.home/next-door</span>
+            <span>♡</span>
+          </div>
+          <div class="hero-profile-body">
+            <div class="avatar-ring">
+              
+              <img v-if="!avatarBroken" src="img/gab.jpg" alt="Photo of Gab" @error="avatarBroken = true">
+              <span v-else class="avatar-fallback">G</span>
+            </div>
+            <div class="hero-info">
+              <h1>Gabrielle Angela Veridiano</h1>
+              <p class="greeting">{{ typed }}<span class="cursor">|</span></p>
+              <div class="tag-chips">
+                <span class="chip">📍 Girl Next Door</span>
+                <span class="chip">💻 CS &amp; Forensics Student</span>
+                <span class="chip">🎧 DND</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="window cassette-window">
+          <div class="window-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="window-title">cassette_deck.exe</span>
+            <span class="scene-bar-hint">{{ playing ? '♪ ON AIR' : 'PAUSED' }}</span>
+          </div>
+          <div class="cassette-body">
+            <div class="tape-shell">
+              <div class="tape-label">
+                <span class="tape-track-num">{{ String(track + 1).padStart(2, '0') }}/{{ String(playlist.length).padStart(2, '0') }}</span>
+                <span class="tape-title">{{ shortTitle }}</span>
+                <span>♡</span>
+              </div>
+              <div class="tape-window" aria-hidden="true">
+                <div class="tape-reel" :class="{ spin: playing }"></div>
+                <div class="tape-reel" :class="{ spin: playing }"></div>
+              </div>
+              <div class="tape-status">{{ playing ? '▶ now playing...' : '⏹ ready to play' }}</div>
+            </div>
+
+            <div class="deck-controls" role="group" aria-label="Cassette player controls">
+              <button class="deck-btn" type="button" aria-label="Previous song" @click="prevTrack">⏮ Back</button>
+              <button class="deck-btn primary" type="button" :aria-label="playing ? 'Stop music' : 'Play music'" @click="togglePlay">
+                {{ playing ? '⏹ Stop' : '▶ Play' }}
+              </button>
+              <button class="deck-btn" type="button" aria-label="Next song" @click="nextTrack">Skip ⏭</button>
+            </div>
+            <p class="music-note" v-if="audioMsg" role="status">{{ audioMsg }}</p>
+          </div>
         </div>
       </div>
-    </section>
 
-    <section class="band alt" id="hobbies">
-      <div class="container">
-        <h2>Hobbies &amp; Interests</h2>
-        <div class="hobby-list">
-          <div>Watch movies/series/youtube</div>
-          <div>Play video games</div>
-          <div>Read (fiction and non-fiction)</div>
-          <div>Collect cards (pokemon, lorcana, league of legends)</div>
-          <div>Geek about the fandoms I'm in</div>
+      <div class="window scene-window">
+        <div class="window-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="window-title">neighborhood_view.exe</span>
+          <span class="scene-bar-hint">Click the things around my door ✦</span>
+        </div>
+        <div class="scene-wrap">
+          <svg class="scene" viewBox="0 0 900 580" role="group"
+               aria-label="A cozy house front with a door, a bookshelf, a card binder, a laptop, a cozy window and a mailbox. Click them to explore.">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3E82E5"/>
+                <stop offset="65%" stop-color="#86C5F7"/>
+                <stop offset="100%" stop-color="#DDF2FF"/>
+              </linearGradient>
+              <linearGradient id="bunnySkyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#98C5FF"/>
+                <stop offset="60%" stop-color="#E6D6FF"/>
+                <stop offset="100%" stop-color="#FFE6F2"/>
+              </linearGradient>
+              <linearGradient id="nightSkyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0D1730"/>
+                <stop offset="65%" stop-color="#1E2F5C"/>
+                <stop offset="100%" stop-color="#324B85"/>
+              </linearGradient>
+              <linearGradient id="grassGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#69C46C"/>
+                <stop offset="100%" stop-color="#3D9948"/>
+              </linearGradient>
+              <linearGradient id="nightGrassGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2B6B5C"/>
+                <stop offset="100%" stop-color="#183F38"/>
+              </linearGradient>
+              <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFFDF8"/>
+                <stop offset="100%" stop-color="#EFE7D6"/>
+              </linearGradient>
+              <linearGradient id="roofGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#5E8EDB"/>
+                <stop offset="100%" stop-color="#335DB3"/>
+              </linearGradient>
+              <linearGradient id="doorGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3AA89A"/>
+                <stop offset="100%" stop-color="#227066"/>
+              </linearGradient>
+              <linearGradient id="mailGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#5688E6"/>
+                <stop offset="100%" stop-color="#2B4E9B"/>
+              </linearGradient>
+              <linearGradient id="laptopScreen" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#DFF3FF"/>
+                <stop offset="100%" stop-color="#B5EBD6"/>
+              </linearGradient>
+            </defs>
+
+            <rect class="sky-bg" x="0" y="0" width="900" height="580"/>
+            
+            <g class="night-stars">
+              <circle cx="84" cy="48" r="2.5" fill="#FFF1A8"/>
+              <circle cx="245" cy="52" r="2" fill="#FFFFFF"/>
+              <circle cx="320" cy="36" r="2.5" fill="#B5EBD6"/>
+              <circle cx="560" cy="42" r="2" fill="#FFF1A8"/>
+              <circle cx="655" cy="64" r="2.5" fill="#FFFFFF"/>
+              <circle cx="845" cy="55" r="2.5" fill="#FFF1A8"/>
+              <text x="200" y="72" font-size="14" fill="#FFF1A8">✦</text>
+              <text x="612" y="45" font-size="12" fill="#FFC4E1">✧</text>
+              <circle cx="820" cy="54" r="18" fill="#FFF1A8"/>
+              <circle cx="828" cy="49" r="14" fill="#0D1730"/>
+            </g>
+            <g class="day-clouds">
+              <circle cx="115" cy="95" r="34"/><circle cx="150" cy="85" r="42"/><circle cx="188" cy="98" r="30"/>
+              <circle cx="720" cy="78" r="32"/><circle cx="760" cy="70" r="44"/><circle cx="802" cy="84" r="28"/>
+            </g>
+
+            <path class="grass-back" d="M0 445 Q240 410 460 440 T900 425 V580 H0 Z"/>
+            <path class="grass-front" d="M0 475 Q280 455 520 480 T900 465 V580 H0 Z"/>
+
+            <polygon points="735,45 758,95 812,72 785,122 840,145 782,165 802,215 748,185 715,225 715,172 665,160 715,130"
+                     fill="#F7E34C" stroke="#17306B" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="105,375 128,415 175,398 152,440 198,465 148,480 162,525 115,498 85,532 88,485 45,472 90,445"
+                     fill="#F7E34C" stroke="#17306B" stroke-width="3" stroke-linejoin="round"/>
+
+            <path d="M368 498 L305 580 H595 L532 498 Z" fill="#F4F7FC" stroke="#17306B" stroke-width="2.5"/>
+            <path d="M352 522 H548 M332 550 H568" stroke="#CBD6E8" stroke-width="2" stroke-dasharray="10 8"/>
+
+            <rect x="78" y="492" width="744" height="18" rx="9" fill="#17306B" fill-opacity=".18"/>
+
+            <rect x="85" y="130" width="730" height="368" rx="10" fill="url(#wallGrad)" stroke="#17306B" stroke-width="4"/>
+            
+            <path d="M89 190 H811 M89 250 H811 M89 310 H811 M89 370 H811 M89 430 H811" stroke="#E4DAC6" stroke-width="1.5" opacity=".7"/>
+            
+            <polygon points="450,22 52,142 848,142" fill="url(#roofGrad)" stroke="#17306B" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="450,36 86,142 814,142" fill="#4676CC" opacity=".35"/>
+            
+            <rect x="64" y="132" width="772" height="16" rx="6" fill="#FFFFFF" stroke="#17306B" stroke-width="3"/>
+
+            <path d="M100 148 Q210 172 320 148 Q450 174 580 148 Q690 172 800 148" fill="none" stroke="#17306B" stroke-opacity=".45" stroke-width="2"/>
+            <g>
+              <circle class="fairy-bulb" cx="155" cy="159" r="5.5" fill="#FFE08A" stroke="#17306B" stroke-width="1.5"/>
+              <circle class="fairy-bulb" cx="215" cy="161" r="5.5" fill="#FFC4E1" stroke="#17306B" stroke-width="1.5"/>
+              <circle class="fairy-bulb" cx="275" cy="157" r="5.5" fill="#B5EBD6" stroke="#17306B" stroke-width="1.5"/>
+              <circle class="fairy-bulb" cx="450" cy="162" r="5.5" fill="#FFE08A" stroke="#17306B" stroke-width="1.5"/>
+              <circle class="fairy-bulb" cx="625" cy="157" r="5.5" fill="#FFC4E1" stroke="#17306B" stroke-width="1.5"/>
+              <circle class="fairy-bulb" cx="685" cy="161" r="5.5" fill="#FFE08A" stroke="#17306B" stroke-width="1.5"/>
+              <circle class="fairy-bulb" cx="745" cy="159" r="5.5" fill="#B5EBD6" stroke="#17306B" stroke-width="1.5"/>
+            </g>
+
+            <g aria-hidden="true">
+              <rect x="598" y="195" width="166" height="132" rx="10" fill="#17306B" opacity=".14" transform="translate(5 6)"/>
+              <rect x="598" y="195" width="166" height="132" rx="10" fill="#2B3A67" stroke="#17306B" stroke-width="3.5"/>
+              <rect x="608" y="205" width="146" height="112" rx="6" fill="#9BD0FF"/>
+              
+              <circle cx="718" cy="232" r="14" fill="#FFF1A8"/>
+              <circle cx="724" cy="228" r="11" fill="#9BD0FF"/>
+              <text x="636" y="236" font-size="14" fill="#FFFDF8">✦</text>
+              <text x="668" y="226" font-size="10" fill="#FFFDF8">✧</text>
+              
+              <path d="M608 205 H646 Q638 260 614 317 H608 Z" fill="#FFC4E1" stroke="#17306B" stroke-width="1.5"/>
+              <path d="M754 205 H716 Q724 260 748 317 H754 Z" fill="#FFC4E1" stroke="#17306B" stroke-width="1.5"/>
+              
+              <path d="M681 205 V317 M608 261 H754" stroke="#FFFDF8" stroke-width="4"/>
+              
+              <rect x="588" y="323" width="186" height="14" rx="5" fill="#C9925B" stroke="#17306B" stroke-width="2.5"/>
+              <rect x="624" y="301" width="24" height="22" rx="3" fill="#E8702A" stroke="#17306B" stroke-width="2"/>
+              <circle cx="630" cy="295" r="7" fill="#63B884" stroke="#17306B" stroke-width="1.5"/>
+              <circle cx="642" cy="293" r="8" fill="#4E9F6E" stroke="#17306B" stroke-width="1.5"/>
+              <circle cx="636" cy="286" r="6" fill="#82D6A3" stroke="#17306B" stroke-width="1.5"/>
+            </g>
+
+            <g class="hot door-hot" role="button" tabindex="0" aria-label="Open about me"
+               @click="open = 'about'" @keydown.enter="open = 'about'" @keydown.space.prevent="open = 'about'">
+              <g class="item">
+                
+                <path d="M358 498 V252 Q358 178 450 178 Q542 178 542 252 V498 Z" fill="#D5E4F7" stroke="#17306B" stroke-width="3.5"/>
+                
+                <path d="M370 498 V256 Q370 192 450 192 Q530 192 530 256 V498 Z" fill="url(#doorGrad)" stroke="#17306B" stroke-width="3"/>
+                
+                <path d="M388 486 V262 Q388 210 450 210 Q512 210 512 262 V486" fill="none" stroke="#FFFFFF" stroke-opacity=".42" stroke-width="3"/>
+                <rect x="396" y="405" width="108" height="72" rx="6" fill="#1D665D" fill-opacity=".35" stroke="#FFFFFF" stroke-opacity=".3" stroke-width="2"/>
+                
+                <circle cx="450" cy="264" r="25" fill="#DFF3FF" stroke="#17306B" stroke-width="3"/>
+                <path d="M450 239 V289 M425 264 H475" stroke="#FFFFFF" stroke-width="3"/>
+                
+                <rect x="404" y="330" width="96" height="38" rx="8" fill="#17306B" opacity=".2" transform="translate(2 3)"/>
+                <rect x="404" y="330" width="96" height="38" rx="8" fill="#F7C948" stroke="#17306B" stroke-width="2.5"/>
+                <text x="452" y="357" text-anchor="middle" font-size="22" font-weight="600" fill="#17306B" font-family="Fredoka, sans-serif">GAB</text>
+                
+                <circle cx="511" cy="426" r="8" fill="#F7C948" stroke="#17306B" stroke-width="2"/>
+                <circle cx="509" cy="424" r="2.5" fill="#FFFDF8"/>
+                
+                <rect x="394" y="496" width="112" height="19" rx="5" fill="#E8702A" stroke="#17306B" stroke-width="2.5"/>
+                <text x="450" y="509" text-anchor="middle" font-size="10" font-weight="600" fill="#FFF8EC" font-family="DotGothic16, monospace">WELCOME</text>
+                
+                <g class="awning">
+                  <g v-for="i in 6" :key="i">
+                    <rect :x="345 + (i - 1) * 35" y="152" width="35" height="32" :class="i % 2 ? 's-awn1' : 's-awn2'" stroke="#17306B" stroke-width="2"/>
+                    <circle :cx="345 + (i - 1) * 35 + 17.5" cy="184" r="17.5" :class="i % 2 ? 's-awn1' : 's-awn2'" stroke="#17306B" stroke-width="2"/>
+                  </g>
+                </g>
+              </g>
+              <text class="tag" x="450" y="400" text-anchor="middle">About Me</text>
+            </g>
+
+            <g class="hot" role="button" tabindex="0" aria-label="Open hobbies and interests"
+               @click="openHobbies()" @keydown.enter="openHobbies()" @keydown.space.prevent="openHobbies()">
+              <g class="item">
+                
+                <rect x="130" y="274" width="196" height="12" rx="4" fill="#17306B" opacity=".15" transform="translate(4 5)"/>
+                <rect x="130" y="274" width="196" height="12" rx="4" fill="#C9925B" stroke="#17306B" stroke-width="2.5"/>
+                
+                <rect x="144" y="204" width="24" height="70" rx="2" fill="#F2788F" stroke="#17306B" stroke-width="2"/>
+                <rect x="148" y="214" width="16" height="5" fill="#FFF8EC" opacity=".7"/>
+                <rect x="170" y="214" width="21" height="60" rx="2" fill="#F7C948" stroke="#17306B" stroke-width="2"/>
+                <rect x="193" y="196" width="27" height="78" rx="2" fill="#5E8EDB" stroke="#17306B" stroke-width="2"/>
+                <rect x="197" y="206" width="19" height="6" fill="#B5EBD6"/>
+                <rect x="222" y="218" width="22" height="56" rx="2" fill="#9ED9BF" stroke="#17306B" stroke-width="2"/>
+                <rect x="254" y="222" width="22" height="52" rx="2" fill="#D9C7FF" stroke="#17306B" stroke-width="2" transform="rotate(14 265 274)"/>
+              </g>
+              <text class="tag" x="228" y="310" text-anchor="middle">Hobbies</text>
+            </g>
+
+            <g class="hot" role="button" tabindex="0" aria-label="Open picture gallery"
+               @click="open = 'gallery'" @keydown.enter="open = 'gallery'" @keydown.space.prevent="open = 'gallery'">
+              <g class="item">
+                <rect x="130" y="384" width="196" height="12" rx="4" fill="#17306B" opacity=".15" transform="translate(4 5)"/>
+                <rect x="130" y="384" width="196" height="12" rx="4" fill="#C9925B" stroke="#17306B" stroke-width="2.5"/>
+                
+                <rect x="164" y="315" width="102" height="69" rx="7" fill="#E8702A" stroke="#17306B" stroke-width="2.5"/>
+                <rect x="164" y="315" width="16" height="69" rx="4" fill="#C85818" stroke="#17306B" stroke-width="2"/>
+                <circle cx="164" cy="332" r="5.5" fill="#E8EEF7" stroke="#17306B" stroke-width="2"/>
+                <circle cx="164" cy="350" r="5.5" fill="#E8EEF7" stroke="#17306B" stroke-width="2"/>
+                <circle cx="164" cy="368" r="5.5" fill="#E8EEF7" stroke="#17306B" stroke-width="2"/>
+                <rect x="192" y="330" width="58" height="38" rx="5" fill="#FFF8EC" stroke="#17306B" stroke-width="2"/>
+                <text x="221" y="357" text-anchor="middle" font-size="22" fill="#E8702A">★</text>
+                
+                <g transform="rotate(8 298 384)">
+                  <rect x="276" y="334" width="42" height="50" rx="4" fill="#FFFFFF" stroke="#17306B" stroke-width="2"/>
+                  <rect x="281" y="339" width="32" height="30" rx="2" fill="#FFE08A"/>
+                </g>
+              </g>
+              <text class="tag" x="228" y="420" text-anchor="middle">Gallery</text>
+            </g>
+
+            <g class="hot" role="button" tabindex="0" aria-label="Open IT experience and resources"
+               @click="open = 'it'" @keydown.enter="open = 'it'" @keydown.space.prevent="open = 'it'">
+              <g class="item">
+                <rect x="150" y="492" width="144" height="10" rx="5" fill="#17306B" opacity=".18"/>
+                <rect x="168" y="434" width="108" height="56" rx="6" fill="#2B3A67" stroke="#17306B" stroke-width="3"/>
+                <rect x="175" y="440" width="94" height="44" rx="3" fill="url(#laptopScreen)"/>
+                <rect x="183" y="447" width="42" height="5" rx="2" fill="#3D6FD1"/>
+                <rect x="183" y="457" width="66" height="5" rx="2" fill="#F2788F"/>
+                <rect x="183" y="467" width="34" height="5" rx="2" fill="#3D6FD1"/>
+                <path d="M150 490 H294 L302 499 H142 Z" fill="#DCE4F0" stroke="#17306B" stroke-width="2.5" stroke-linejoin="round"/>
+                <rect x="206" y="493" width="32" height="3" rx="1.5" fill="#8C9AB0"/>
+              </g>
+              <text class="tag" x="222" y="532" text-anchor="middle">IT Corner</text>
+            </g>
+
+            <g class="hot" role="button" tabindex="0" aria-label="Open the mailbox and write a private letter"
+               @click="open = 'mail'" @keydown.enter="open = 'mail'" @keydown.space.prevent="open = 'mail'">
+              <g class="item">
+                <ellipse cx="707" cy="500" rx="26" ry="7" fill="#17306B" opacity=".2"/>
+                <rect x="699" y="405" width="16" height="95" rx="3" fill="#C9925B" stroke="#17306B" stroke-width="2.5"/>
+                
+                <path d="M652 415 V380 Q652 338 707 338 Q762 338 762 380 V415 Z" fill="url(#mailGrad)" stroke="#17306B" stroke-width="3"/>
+                <path d="M672 396 H742" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+                <text x="707" y="378" text-anchor="middle" font-size="25" fill="#FFFDF8">♡</text>
+                <g class="flag">
+                  <rect x="760" y="356" width="6" height="42" fill="#E8456A" stroke="#17306B" stroke-width="1.5"/>
+                  <rect x="764" y="352" width="24" height="15" rx="2" fill="#E8456A" stroke="#17306B" stroke-width="1.5"/>
+                </g>
+              </g>
+              <text class="tag" x="707" y="532" text-anchor="middle">Mailbox</text>
+            </g>
+
+            <g class="pet-group" role="button" tabindex="0" aria-label="Pet the porch cat"
+               @click="petClick" @keydown.enter="petClick" @keydown.space.prevent="petClick">
+              
+              <g v-if="petBubble">
+                <rect x="526" y="408" width="128" height="32" rx="12" fill="#FFFDF8" stroke="#17306B" stroke-width="2.5"/>
+                <polygon points="582,440 590,450 596,440" fill="#FFFDF8" stroke="#17306B" stroke-width="2" stroke-linejoin="round"/>
+                <line x1="583" y1="440" x2="595" y2="440" stroke="#FFFDF8" stroke-width="3"/>
+                <text x="590" y="429" text-anchor="middle" font-size="12" font-weight="600" fill="#17306B" font-family="DotGothic16, monospace">{{ petBubble }}</text>
+              </g>
+              
+              <text v-if="playing" class="pet-note" x="626" y="458" font-size="20" fill="#E8456A">♪</text>
+              <g class="pet-body" :class="{ hop: petHopping, dance: playing }">
+                <ellipse cx="590" cy="512" rx="22" ry="6" fill="#17306B" opacity=".18"/>
+                
+                <path d="M608 502 Q628 498 625 480 Q623 472 617 475" fill="none" stroke="#17306B" stroke-width="6.5" stroke-linecap="round"/>
+                <path d="M608 502 Q628 498 625 480 Q623 472 617 475" fill="none" stroke="#FFFDF8" stroke-width="3.2" stroke-linecap="round"/>
+                
+                <ellipse cx="590" cy="496" rx="19" ry="17" fill="#FFFDF8" stroke="#17306B" stroke-width="2.5"/>
+                
+                <polygon points="574,476 575,456 588,468" fill="#FFFDF8" stroke="#17306B" stroke-width="2.5" stroke-linejoin="round"/>
+                <polygon points="577,472 577,461 584,468" fill="#FFC4E1"/>
+                <polygon points="606,476 605,456 592,468" fill="#FFFDF8" stroke="#17306B" stroke-width="2.5" stroke-linejoin="round"/>
+                <polygon points="603,472 603,461 596,468" fill="#FFC4E1"/>
+                
+                <circle cx="590" cy="480" r="16" fill="#FFFDF8" stroke="#17306B" stroke-width="2.5"/>
+                
+                <circle cx="584" cy="479" r="2.2" fill="#17306B"/>
+                <circle cx="596" cy="479" r="2.2" fill="#17306B"/>
+                <polygon points="588,482 592,482 590,484.5" fill="#FF8FA3"/>
+                <path d="M585 485 Q587.5 487.5 590 485 Q592.5 487.5 595 485" fill="none" stroke="#17306B" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M570 480 L578 481 M570 485 L578 484 M610 480 L602 481 M610 485 L602 484" stroke="#17306B" stroke-width="1.4" stroke-linecap="round"/>
+                
+                <path d="M579 492 Q590 496 601 492" fill="none" stroke="#E8456A" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="590" cy="495" r="3.2" fill="#F7C948" stroke="#17306B" stroke-width="1.5"/>
+              </g>
+            </g>
+          </svg>
         </div>
       </div>
-    </section>
 
-    <section class="band" id="gallery">
-      <div class="container">
-        <h2>Picture Gallery</h2>
-        <div class="grid-container">
-          <figure>
-            <img src="images/jason.jpg" alt="Jason Todd">
-            <figcaption>Jason Todd</figcaption>
-          </figure>
-          <figure>
-            <img src="images/claire.jpg" alt="Claire Redfield">
-            <figcaption>Claire Redfield</figcaption>
-          </figure>
-          <figure>
-            <img src="images/george.jpg" alt="George Harrison">
-            <figcaption>George Harrison</figcaption>
-          </figure>
-          <figure>
-            <img src="images/olivia.jpg" alt="Olivia Rodrigo">
-            <figcaption>Olivia Rodrigo</figcaption>
-          </figure>
+      <div class="window currently-window">
+        <div class="window-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="window-title">currently_into.exe</span>
+          <span class="scene-bar-hint">updated today ★</span>
+        </div>
+        <div class="window-body">
+          <div class="stamp-grid">
+            <div class="stamp-card">
+              <div class="stamp-kicker">🎧 On Repeat</div>
+              <div class="stamp-val">{{ playlist[track].title }}</div>
+              <div class="stamp-sub">{{ playing ? 'Playing on the deck ♪' : 'Queued on cassette' }}</div>
+            </div>
+            <div class="stamp-card">
+              <div class="stamp-kicker">Watching</div>
+              <div class="stamp-val">Project Hail Mary</div>
+              <div class="stamp-sub">Plus cozy Narnia rewatches</div>
+            </div>
+            <div class="stamp-card">
+              <div class="stamp-kicker">Playing</div>
+              <div class="stamp-val">Minecraft &amp; Stardew</div>
+              <div class="stamp-sub">Building cozy cottages</div>
+            </div>
+            <div class="stamp-card">
+              <div class="stamp-kicker">Cozy Battery</div>
+              <div class="stamp-val">88% Charged ★</div>
+              <div class="battery-bar" aria-label="Cozy battery 88 percent">
+                <div class="battery-fill"></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+
     </section>
 
-    <section class="band alt small" id="experience">
-      <div class="container">
-        <h2>IT Experience</h2>
-        <div class="card center-card">
-          <ul>
-            <li>Currently learning HTML, CSS, and GitHub</li>
-          </ul>
+    <modal v-if="open === 'about'" title="about_me.txt" @close="open = null">
+      <h3 class="modal-h">Education</h3>
+      <p class="hint-left">Tap a card to see more.</p>
+      <div class="card-list">
+        <click-card v-for="e in education" :key="e.title" :title="e.title" :sub="e.sub" :detail="e.detail" :emoji="e.emoji"></click-card>
+      </div>
+    </modal>
+
+    <modal v-if="open === 'hobbies'" title="hobbies.txt" @close="closeHobbies()">
+      
+      <div v-if="!activeHobby">
+        <h3 class="modal-h">Hobbies &amp; Interests</h3>
+        <p class="hint-left">Tap a category to open my shelf!</p>
+        <div class="card-list">
+          <button v-for="h in hobbies" :key="h.id" class="click-card" type="button" @click="selectHobby(h)">
+            <span class="cc-head">
+              <span class="cc-emoji">{{ h.emoji }}</span>
+              <span class="cc-text">
+                <b>{{ h.title }}</b>
+                <small>{{ h.items.length }} favorites inside</small>
+              </span>
+              <span class="cc-plus">→</span>
+            </span>
+          </button>
         </div>
       </div>
+
+      <div v-else>
+        <div class="nj-back-row">
+          <button class="btn-pill outline" type="button" @click="backToHobbiesList">← Back to Hobbies</button>
+          <button v-if="selectedItem" class="btn-pill" type="button" @click="selectedItem = null">← All {{ activeHobby.shortName }}</button>
+        </div>
+
+        <div class="nj-browser">
+          <div class="nj-chrome-top">
+            <span class="nj-card-dots"><i></i><i></i><i></i></span>
+            <span class="nj-tab">{{ activeHobby.shortName.toUpperCase() }}</span>
+            <span class="nj-search-pill">LOOKING FOR FAVORITES !!!</span>
+          </div>
+          <div class="nj-chrome-url">
+            <span>↻</span>
+            <span class="nj-url-input">https://www.gab-door.com/hobbies/{{ activeHobby.id }}{{ selectedItem ? '/' + selectedItem.slug : '' }}</span>
+            <span>✉</span>
+          </div>
+
+          <div v-if="!selectedItem" class="nj-grid">
+            <button v-for="(item, idx) in activeHobby.items" :key="item.title"
+                    class="nj-card" type="button"
+                    :style="cardPalette(idx)"
+                    @click="selectedItem = item">
+              <div class="nj-card-bar">
+                <span class="nj-card-dots"><i></i><i></i><i></i></span>
+                <span class="nj-card-name">{{ item.shortTitle || item.title }}</span>
+                <span class="nj-card-tag">{{ item.year }}</span>
+              </div>
+              <div class="nj-card-hearts">♡ ♡ ♡ ♡ ♡ ♡ ♡ ♡</div>
+              <div class="nj-card-content">
+                <div class="nj-poster-frame">
+                  <img v-if="item.poster && !item.posterBroken" :src="item.poster" :alt="item.title + ' poster'" @error="item.posterBroken = true">
+                  <span v-else class="nj-poster-emoji">{{ item.emoji }}</span>
+                </div>
+                <div class="nj-meta-boxes">
+                  <div class="nj-meta-row"><b>TITLE</b><span>{{ item.title }}</span></div>
+                  <div class="nj-meta-row"><b>GENRE</b><span>{{ item.genre }}</span></div>
+                  <div class="nj-meta-row"><b>RATE</b><span>{{ item.rating }}</span></div>
+                  <div class="nj-click-hint">Tap to open</div>
+                </div>
+              </div>
+              <div class="nj-loading-bar">
+                <span>Loading...</span>
+                <span class="nj-blocks"></span>
+              </div>
+            </button>
+          </div>
+
+          <div v-else class="nj-spotlight">
+            <div class="nj-spot-poster">
+              <img v-if="selectedItem.poster && !selectedItem.posterBroken" :src="selectedItem.poster" :alt="selectedItem.title + ' poster'" @error="selectedItem.posterBroken = true">
+              <span v-else class="nj-poster-emoji">{{ selectedItem.emoji }}</span>
+            </div>
+            <div class="nj-spot-info">
+              <h4>{{ selectedItem.title }}</h4>
+              <div class="nj-spot-badges">
+                <span class="nj-spot-badge">{{ selectedItem.year }}</span>
+                <span class="nj-spot-badge">{{ selectedItem.genre }}</span>
+                <span class="nj-spot-badge">{{ selectedItem.rating }}</span>
+              </div>
+              <div class="nj-spot-note">
+                <b>Gab's notes ♡</b><br>
+                {{ selectedItem.note }}
+              </div>
+              <p v-if="selectedItem.quote" class="nj-spot-quote">“{{ selectedItem.quote }}”</p>
+            </div>
+          </div>
+
+          <div class="nj-loading-bar">
+            <span>Loading...</span>
+            <span class="nj-blocks"></span>
+          </div>
+        </div>
+      </div>
+    </modal>
+
+    <modal v-if="open === 'gallery'" title="gallery.exe" @close="open = null">
+      <h3 class="modal-h">Picture gallery</h3>
+      <p class="hint-left">Tap a photo to flip it.</p>
+      <div class="polaroid-grid">
+        <photo-card v-for="p in photos" :key="p.name" :photo="p"></photo-card>
+      </div>
+    </modal>
+
+    <modal v-if="open === 'it'" title="it_corner.txt" @close="open = null">
+      <h3 class="modal-h">IT Experience</h3>
+      <p class="hint-left">Currently learning these. Tap one to see more.</p>
+      <div class="card-list">
+        <click-card v-for="s in skills" :key="s.title" :title="s.title" :detail="s.detail" :emoji="s.emoji"></click-card>
+      </div>
+      <h3 class="modal-h mt">Learning Resources</h3>
+      <div class="link-row">
+        <a class="btn-pill outline" href="https://www.w3schools.com/html/" target="_blank" rel="noopener">W3Schools HTML tutorial</a>
+        <a class="btn-pill outline" href="https://github.com/silvermiszt/webprog-CF251-html-lessons" target="_blank" rel="noopener">My GitHub</a>
+      </div>
+    </modal>
+
+    <modal v-if="open === 'mail'" title="mailbox.txt" @close="open = null">
+      <h3 class="modal-h">Mailbox</h3>
+      <mail-letter></mail-letter>
+    </modal>
+
+    <section id="guestbook" class="section alt">
+      <h2>Guestbook</h2>
+      <p class="hint">Notes here are public. For a private letters, use the mailbox.</p>
+      <guestbook></guestbook>
     </section>
 
-    <section class="band small" id="resources">
-      <div class="container">
-        <h2>Learning Resources</h2>
-        <ul class="link-row">
-          <li><a href="https://www.w3schools.com/html/html_intro.asp" target="_blank" rel="noopener">W3Schools HTML Tutorial</a></li>
-          <li><a href="https://github.com/silvermiszt/webprog-CF251-html-lessons" target="_blank" rel="noopener">My GitHub</a></li>
-        </ul>
-      </div>
+    <section id="survey" class="section">
+      <h2>Quick survey</h2>
+      <survey></survey>
     </section>
 
   </main>
 
-  <button class="to-top" id="toTop" type="button" aria-label="Back to top">&uarr;</button>
+  <footer class="footer">Made by Gab ✦</footer>
+  <button id="to-top" class="to-top" type="button" aria-label="Back to top">↑</button>
 
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <img src="" alt="">
-    <p></p>
-  </div>
-
+  <script src="https://unpkg.com/vue@3.4.21/dist/vue.global.prod.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>
