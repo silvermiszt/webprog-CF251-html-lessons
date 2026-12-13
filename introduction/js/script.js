@@ -96,7 +96,7 @@ const MailLetter = {
       if (this.trap) { this.status = "sent"; return; }
 
       if (FORMSPREE_URL.includes("YOUR_FORM_ID")) {
-        this.error = "The mailbox is not connected yet. The site owner needs to add the Formspree link in script.js.";
+        this.error = "The mailbox is not connected yet.";
         return;
       }
       this.status = "sending";
