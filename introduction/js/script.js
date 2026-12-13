@@ -142,11 +142,7 @@ const STICKER_TRAY = [
   { src: "img/stickers/illit-clip.png",    alt: "ILLIT blue bread clip sticker" },
   { src: "img/stickers/illit-ticket.png",  alt: "ILLIT admission ticket sticker" }
 ];
-const DEFAULT_STICKERS = [
-  { id: 1, src: "img/stickers/bnd-house.png",   alt: "BOYNEXTDOOR house sticker", x: 18,  y: 195, size: 68 },
-  { id: 2, src: "img/stickers/nj-bunny.png",    alt: "NewJeans skating bunny sticker", x: 112, y: 185, size: 68 },
-  { id: 3, src: "img/stickers/illit-phone.png", alt: "ILLIT Not Cute phone sticker", x: 205, y: 195, size: 68 }
-];
+
 const Guestbook = {
   data() {
     return {
@@ -432,7 +428,7 @@ Vue.createApp({
               year: "2026",
               genre: "Sci-Fi",
               rating: "★★★★★",
-              poster: "img/hail-mary.jpg",
+              poster: "img/phm.jpg",
               posterBroken: false,
               note: "Space, clever problem-solving, and the most wholesome sci-fi friendship ever.",
               quote: "Fist my bump! ✦"
