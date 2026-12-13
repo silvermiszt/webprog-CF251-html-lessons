@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gab's Home</title>
+  <title>Gab's Door — Cozy Y2K Home</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +25,7 @@
     </nav>
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
-        <span>♪ who's there? welcome to gab's home ✦ take my quick quiz ✦ click the things around the porch ✦ drop a letter in the mailbox ✦ ♪ who's there? welcome to gab's door ✦ take my quick quiz ✦</span>
+        <span>♪ who's there? welcome to gab's door ✦ cozy y2k corner ✦ click the things around the porch ✦ drop a letter in the mailbox ✦ ♪ who's there? welcome to gab's door ✦ cozy y2k corner ✦</span>
       </div>
     </div>
   </header>
@@ -40,26 +40,26 @@
           <div class="window-bar">
             <span class="dots"><i></i><i></i><i></i></span>
             <span class="window-title">gab_home.exe</span>
-            <span class="y2k-badge">WHO'S THERE?</span>
+            <span class="y2k-badge">WHO'S THERE? 🚪</span>
           </div>
           <div class="y2k-urlbar" aria-hidden="true">
             <span>↻</span>
-            <span class="y2k-url-pill">https://gab.home/next-door</span>
+            <span class="y2k-url-pill">https://gab.door/next-door</span>
             <span>♡</span>
           </div>
           <div class="hero-profile-body">
             <div class="avatar-ring">
               
-              <img v-if="!avatarBroken" src="img/gab.jpg" alt="Gab pic" @error="avatarBroken = true">
+              <img v-if="!avatarBroken" src="img/gab.jpg" alt="Photo of Gab" @error="avatarBroken = true">
               <span v-else class="avatar-fallback">G</span>
             </div>
             <div class="hero-info">
               <h1>Gabrielle Angela Veridiano</h1>
               <p class="greeting">{{ typed }}<span class="cursor">|</span></p>
               <div class="tag-chips">
-                <span class="chip">📍 Girl Next Door</span>
-                <span class="chip">💻 CS &amp; Forensics Student</span>
-                <span class="chip">🎧 DND</span>
+                <span class="chip">📍 Next Door</span>
+                <span class="chip">💻 CS &amp; Forensics</span>
+                <span class="chip">🎧 Cozy Y2K</span>
               </div>
             </div>
           </div>
@@ -257,7 +257,7 @@
                   </g>
                 </g>
               </g>
-              <text class="tag" x="450" y="400" text-anchor="middle">About Me</text>
+              <text class="tag" x="450" y="400" text-anchor="middle">About me</text>
             </g>
 
             <g class="hot" role="button" tabindex="0" aria-label="Open hobbies and interests"
@@ -312,7 +312,7 @@
                 <path d="M150 490 H294 L302 499 H142 Z" fill="#DCE4F0" stroke="#17306B" stroke-width="2.5" stroke-linejoin="round"/>
                 <rect x="206" y="493" width="32" height="3" rx="1.5" fill="#8C9AB0"/>
               </g>
-              <text class="tag" x="222" y="532" text-anchor="middle">IT Corner</text>
+              <text class="tag" x="222" y="532" text-anchor="middle">IT corner</text>
             </g>
 
             <g class="hot" role="button" tabindex="0" aria-label="Open the mailbox and write a private letter"
@@ -386,17 +386,17 @@
               <div class="stamp-sub">{{ playing ? 'Playing on the deck ♪' : 'Queued on cassette' }}</div>
             </div>
             <div class="stamp-card">
-              <div class="stamp-kicker">Watching</div>
+              <div class="stamp-kicker">🎬 Watching</div>
               <div class="stamp-val">Project Hail Mary</div>
               <div class="stamp-sub">Plus cozy Narnia rewatches</div>
             </div>
             <div class="stamp-card">
-              <div class="stamp-kicker">Playing</div>
+              <div class="stamp-kicker">🎮 Playing</div>
               <div class="stamp-val">Minecraft &amp; Stardew</div>
               <div class="stamp-sub">Building cozy cottages</div>
             </div>
             <div class="stamp-card">
-              <div class="stamp-kicker">Cozy Battery</div>
+              <div class="stamp-kicker">🔋 Cozy Battery</div>
               <div class="stamp-val">88% Charged ★</div>
               <div class="battery-bar" aria-label="Cozy battery 88 percent">
                 <div class="battery-fill"></div>
@@ -409,7 +409,7 @@
     </section>
 
     <modal v-if="open === 'about'" title="about_me.txt" @close="open = null">
-      <h3 class="modal-h">Education</h3>
+      <h3 class="modal-h">Education / achievements</h3>
       <p class="hint-left">Tap a card to see more.</p>
       <div class="card-list">
         <click-card v-for="e in education" :key="e.title" :title="e.title" :sub="e.sub" :detail="e.detail" :emoji="e.emoji"></click-card>
@@ -419,8 +419,8 @@
     <modal v-if="open === 'hobbies'" title="hobbies.txt" @close="closeHobbies()">
       
       <div v-if="!activeHobby">
-        <h3 class="modal-h">Hobbies &amp; Interests</h3>
-        <p class="hint-left">Tap a category to open my shelf!</p>
+        <h3 class="modal-h">Hobbies &amp; interests</h3>
+        <p class="hint-left">Tap a category to open my Y2K shelf!</p>
         <div class="card-list">
           <button v-for="h in hobbies" :key="h.id" class="click-card" type="button" @click="selectHobby(h)">
             <span class="cc-head">
@@ -445,11 +445,11 @@
           <div class="nj-chrome-top">
             <span class="nj-card-dots"><i></i><i></i><i></i></span>
             <span class="nj-tab">{{ activeHobby.shortName.toUpperCase() }}</span>
-            <span class="nj-search-pill">LOOKING FOR FAVORITES !!!</span>
+            <span class="nj-search-pill">🔍 LOOKING FOR FAVORITES !!!</span>
           </div>
           <div class="nj-chrome-url">
             <span>↻</span>
-            <span class="nj-url-input">https://www.gab-home.com/hobbies/{{ activeHobby.id }}{{ selectedItem ? '/' + selectedItem.slug : '' }}</span>
+            <span class="nj-url-input">https://www.gab-door.com/hobbies/{{ activeHobby.id }}{{ selectedItem ? '/' + selectedItem.slug : '' }}</span>
             <span>✉</span>
           </div>
 
@@ -473,7 +473,7 @@
                   <div class="nj-meta-row"><b>TITLE</b><span>{{ item.title }}</span></div>
                   <div class="nj-meta-row"><b>GENRE</b><span>{{ item.genre }}</span></div>
                   <div class="nj-meta-row"><b>RATE</b><span>{{ item.rating }}</span></div>
-                  <div class="nj-click-hint">Tap to open</div>
+                  <div class="nj-click-hint">👆 Tap to open</div>
                 </div>
               </div>
               <div class="nj-loading-bar">
@@ -520,12 +520,12 @@
     </modal>
 
     <modal v-if="open === 'it'" title="it_corner.txt" @close="open = null">
-      <h3 class="modal-h">IT Experience</h3>
+      <h3 class="modal-h">IT experience</h3>
       <p class="hint-left">Currently learning these. Tap one to see more.</p>
       <div class="card-list">
         <click-card v-for="s in skills" :key="s.title" :title="s.title" :detail="s.detail" :emoji="s.emoji"></click-card>
       </div>
-      <h3 class="modal-h mt">Learning Resources</h3>
+      <h3 class="modal-h mt">Learning resources</h3>
       <div class="link-row">
         <a class="btn-pill outline" href="https://www.w3schools.com/html/" target="_blank" rel="noopener">W3Schools HTML tutorial</a>
         <a class="btn-pill outline" href="https://github.com/silvermiszt/webprog-CF251-html-lessons" target="_blank" rel="noopener">My GitHub</a>
@@ -539,7 +539,7 @@
 
     <section id="guestbook" class="section alt">
       <h2>Guestbook</h2>
-      <p class="hint">Notes here are public. For a private letters, use the mailbox.</p>
+      <p class="hint">Notes here are public. For a private message, use the mailbox.</p>
       <guestbook></guestbook>
     </section>
 
@@ -550,7 +550,7 @@
 
   </main>
 
-  <footer class="footer">Made by Gab ✦</footer>
+  <footer class="footer">Made by Gab ✦ HTML, CSS, JavaScript and Vue</footer>
   <button id="to-top" class="to-top" type="button" aria-label="Back to top">↑</button>
 
   <script src="https://unpkg.com/vue@3.4.21/dist/vue.global.prod.js"></script>

@@ -142,7 +142,11 @@ const STICKER_TRAY = [
   { src: "img/stickers/illit-clip.png",    alt: "ILLIT blue bread clip sticker" },
   { src: "img/stickers/illit-ticket.png",  alt: "ILLIT admission ticket sticker" }
 ];
-
+const DEFAULT_STICKERS = [
+  { id: 1, src: "img/stickers/bnd-house.png",   alt: "BOYNEXTDOOR house sticker", x: 18,  y: 195, size: 68 },
+  { id: 2, src: "img/stickers/nj-bunny.png",    alt: "NewJeans skating bunny sticker", x: 112, y: 185, size: 68 },
+  { id: 3, src: "img/stickers/illit-phone.png", alt: "ILLIT Not Cute phone sticker", x: 205, y: 195, size: 68 }
+];
 const Guestbook = {
   data() {
     return {
@@ -338,9 +342,9 @@ const Survey = {
           { text: "Chill and a bit moody", vibe: "night" } ] }
       ],
       results: {
-        cozy:  { title: "Next-door vibe",  text: "You are the friendly one next door. Warm, fun, and easy to talk to." },
-        bunny: { title: "Bunny Y2K vibe",  text: "You are soft, stylish, and always a little dreamy." },
-        night: { title: "Night owl vibe",  text: "You are calm, cozy, and at your best late at night." }
+        cozy:  { emoji: "🚪", title: "Next-door vibe",  text: "You are the friendly one next door. Warm, fun, and easy to talk to." },
+        bunny: { emoji: "🐰", title: "Bunny Y2K vibe",  text: "You are soft, stylish, and always a little dreamy." },
+        night: { emoji: "🌙", title: "Night owl vibe",  text: "You are calm, cozy, and at your best late at night." }
       }
     };
   },
@@ -400,26 +404,28 @@ Vue.createApp({
       petIdx: 0,
 
       education: [
-        { title: "College", sub: "Asia Pacific College", detail: "BS in Computer Science with Specialization in Cybersecurity and Forensics" },
-        { title: "Senior high school", sub: "Pasay City National Science High School", detail: "STEM strand" }
+        { emoji: "🎓", title: "College", sub: "Asia Pacific College", detail: "BS in Computer Science with Specialization in Cybersecurity and Forensics" },
+        { emoji: "🏫", title: "Senior high school", sub: "Pasay City National Science High School", detail: "STEM strand" }
       ],
       hobbies: [
         {
           id: "movies",
           shortName: "Watchlist",
+          emoji: "🎬",
           title: "Watch movies, series and YouTube",
           items: [
             {
-              slug: "narnia",
-              shortTitle: "NARNIA",
-              title: "The Chronicles of Narnia",
-              year: "2005",
-              genre: "Fantasy",
+              slug: "barbie",
+              shortTitle: "BARBIE",
+              title: "Barbie",
+              year: "2023",
+              genre: "Comedy / Fantasy",
               rating: "★★★★★",
-              poster: "img/narnia.jpg",
+              poster: "img/barbie.jpg",
               posterBroken: false,
-              note: "Winter woods, the antique wardrobe, and pure childhood magic. Always my comfort rewatch.",
-              quote: "Once a king or queen of Narnia, always a king or queen of Narnia."
+              emoji: "💖",
+              note: "Pink, camp, hilarious, and unexpectedly emotional. Peak comfort movie!",
+              quote: "Hi Barbie!"
             },
             {
               slug: "project-hail-mary",
@@ -430,90 +436,198 @@ Vue.createApp({
               rating: "★★★★★",
               poster: "img/phm.jpg",
               posterBroken: false,
+              emoji: "🚀",
               note: "Space, clever problem-solving, and the most wholesome sci-fi friendship ever.",
               quote: "Fist my bump! ✦"
             },
             {
-              slug: "spider-verse",
-              shortTitle: "SPIDER-VERSE",
-              title: "Into the Spider-Verse",
-              year: "2018",
-              genre: "Animation",
+              slug: "stand-by-me",
+              shortTitle: "STAND BY ME",
+              title: "Stand By Me",
+              year: "1986",
+              genre: "Coming of Age",
               rating: "★★★★★",
-              poster: "img/spiderverse.jpg",
+              poster: "img/stand-by-me.jpg",
               posterBroken: false,
-              note: "Every single frame looks like a comic book come alive, plus an iconic soundtrack.",
-              quote: "Anyone can wear the mask."
+              emoji: "🌲",
+              note: "Nostalgic summer adventure and one of the best friendship stories ever told.",
+              quote: "I never had any friends later on like the ones I had when I was twelve."
             },
             {
-              slug: "howls-moving-castle",
-              shortTitle: "HOWL'S CASTLE",
-              title: "Howl's Moving Castle",
-              year: "2004",
-              genre: "Anime",
+              slug: "anastasia",
+              shortTitle: "ANASTASIA",
+              title: "Anastasia",
+              year: "1997",
+              genre: "Animation / Musical",
               rating: "★★★★★",
-              poster: "img/howl.jpg",
+              poster: "img/anastasia.jpg",
               posterBroken: false,
-              note: "Cozy magic, Calcifer's crackle, and the dreamiest Joe Hisaishi waltz.",
-              quote: "A heart's a heavy burden."
+              emoji: "👑",
+              note: "Once Upon a December still gives me chills every single time.",
+              quote: "Together in Paris!"
             }
           ]
         },
         {
           id: "games",
           shortName: "Games",
+          emoji: "🎮",
           title: "Play video games",
           items: [
-            { slug: "minecraft", shortTitle: "MINECRAFT", title: "Minecraft", year: "2011", genre: "Sandbox", rating: "★★★★★", note: "Building cozy cottages, exploring caves, and late-night server sessions." },
-            { slug: "stardew", shortTitle: "STARDEW", title: "Stardew Valley", year: "2016", genre: "Cozy Sim", rating: "★★★★★", note: "Farming, pixel-art sunsets, and relaxing lo-fi vibes." },
-            { slug: "valorant", shortTitle: "VALORANT", title: "Valorant", year: "2020", genre: "FPS", rating: "★★★★☆", note: "Playing duos/squads with friends when we want some adrenaline." },
-            { slug: "resident-evil", shortTitle: "RESIDENT EVIL", title: "Resident Evil", year: "1996", genre: "Survival", rating: "★★★★★", note: "Claire Redfield forever! Classic survival horror." }
+            {
+              slug: "re2",
+              shortTitle: "RE2",
+              title: "Resident Evil 2",
+              year: "2019",
+              genre: "Survival Horror",
+              rating: "★★★★★",
+              poster: "img/re2.jpg",
+              posterBroken: false,
+              emoji: "🔦",
+              note: "Claire Redfield forever! Tense, atmospheric, and endlessly replayable.",
+              quote: "I'm not leaving anyone behind."
+            },
+            {
+              slug: "life-is-strange",
+              shortTitle: "LIFE IS STRANGE",
+              title: "Life is Strange",
+              year: "2015",
+              genre: "Narrative Adventure",
+              rating: "★★★★★",
+              poster: "img/life-is-strange.jpg",
+              posterBroken: false,
+              emoji: "🦋",
+              note: "Indie soundtrack, Arcadia Bay autumn vibes, and choices that stay with you.",
+              quote: "This action will have consequences..."
+            },
+            {
+              slug: "alice-madness-returns",
+              shortTitle: "ALICE",
+              title: "Alice: Madness Returns",
+              year: "2011",
+              genre: "Dark Fantasy",
+              rating: "★★★★★",
+              poster: "img/alice.jpg",
+              posterBroken: false,
+              emoji: "🃏",
+              note: "Stunning gothic Wonderland art direction and unforgettable combat.",
+              quote: "Every adventure requires a first step."
+            },
+            {
+              slug: "edith-finch",
+              shortTitle: "EDITH FINCH",
+              title: "What Remains of Edith Finch",
+              year: "2017",
+              genre: "Interactive Story",
+              rating: "★★★★★",
+              poster: "img/edith-finch.jpg",
+              posterBroken: false,
+              emoji: "🏠",
+              note: "Short, poetic, and one of the most creative storytelling games ever made.",
+              quote: "What remains is the story."
+            }
           ]
         },
         {
           id: "books",
           shortName: "Books",
+          emoji: "📚",
           title: "Read fiction and non-fiction",
           items: [
-            { slug: "narnia-book", shortTitle: "NARNIA", title: "The Lion, the Witch and the Wardrobe", year: "1950", genre: "Fantasy", rating: "★★★★★", poster: "img/narnia.jpg", posterBroken: false, note: "A timeless story that feels like stepping into another world." },
-            { slug: "hail-mary-book", shortTitle: "HAIL MARY", title: "Project Hail Mary (Novel)", year: "2021", genre: "Sci-Fi", rating: "★★★★★", poster: "img/hail-mary.jpg", posterBroken: false, note: "Andy Weir's best page-turner — science + heart." },
-            { slug: "little-prince", shortTitle: "LITTLE PRINCE", title: "The Little Prince", year: "1943", genre: "Classic", rating: "★★★★★", note: "Short, gentle, and hits differently every time you reread it." },
-            { slug: "percy-jackson", shortTitle: "PERCY JACKSON", title: "Percy Jackson", year: "2005", genre: "Fantasy", rating: "★★★★★", note: "Funny, fast-paced, and nostalgic." }
+            {
+              slug: "harry-potter",
+              shortTitle: "HARRY POTTER",
+              title: "Harry Potter",
+              year: "1997",
+              genre: "Fantasy",
+              rating: "★★★★★",
+              poster: "img/harry-potter.jpg",
+              posterBroken: false,
+              emoji: "🪄",
+              note: "Magical world-building, Hogwarts coziness, and a childhood classic.",
+              quote: "Happiness can be found, even in the darkest of times, if one only remembers to turn on the light."
+            },
+            {
+              slug: "percy-jackson",
+              shortTitle: "PERCY JACKSON",
+              title: "Percy Jackson",
+              year: "2005",
+              genre: "Fantasy",
+              rating: "★★★★★",
+              poster: "img/percy-jackson.jpg",
+              posterBroken: false,
+              emoji: "⚡",
+              note: "Funny, fast-paced, and nostalgic Greek mythology adventures.",
+              quote: "Look, I didn't want to be a half-blood."
+            },
+            {
+              slug: "silk-silver-spices-slaves",
+              shortTitle: "SILK & SILVER",
+              title: "Silk, Silver, Spices, Slaves",
+              year: "History",
+              genre: "Non-Fiction",
+              rating: "★★★★★",
+              poster: "img/lio.jpg",
+              posterBroken: false,
+              emoji: "⛵",
+              note: "Fascinating history of global trade routes, galleons, and connected worlds.",
+              quote: "History woven across oceans."
+            },
+            {
+              slug: "secret-garden",
+              shortTitle: "SECRET GARDEN",
+              title: "The Secret Garden",
+              year: "1911",
+              genre: "Classic",
+              rating: "★★★★★",
+              poster: "img/secret-garden.jpg",
+              posterBroken: false,
+              emoji: "🌿",
+              note: "Gentle, blooming, and one of the coziest classic stories ever written.",
+              quote: "Where you tend a rose, a thistle cannot grow."
+            }
           ]
         },
         {
           id: "cards",
           shortName: "Cards",
+          emoji: "🃏",
           title: "Collect cards",
           items: [
-            { slug: "pokemon", shortTitle: "POKÉMON", title: "Pokémon TCG", year: "1996", genre: "TCG", rating: "★★★★★", note: "Hunting cute illustration rares and organizing binder pages." },
-            { slug: "lorcana", shortTitle: "LORCANA", title: "Disney Lorcana", year: "2023", genre: "TCG", rating: "★★★★★", note: "Gorgeous storybook artwork on every card." },
-            { slug: "lol-cards", shortTitle: "RIFTBOUND", title: "League of Legends Cards", year: "2025", genre: "TCG", rating: "★★★★☆", note: "Collecting favorite champions and shiny foils." },
-            { slug: "photocards", shortTitle: "PHOTOCARDS", title: "K-Pop Photocards", year: "Y2K", genre: "Binder", rating: "★★★★★", note: "Decorating toploaders with stickers and keeping them in my orange binder!" }
+            { slug: "pokemon", shortTitle: "POKÉMON", title: "Pokémon TCG", year: "1996", genre: "TCG", rating: "★★★★★", poster: "img/pokemon.jpg", posterBroken: false, emoji: "⚡", note: "Hunting cute illustration rares and organizing binder pages." },
+            { slug: "lorcana", shortTitle: "LORCANA", title: "Disney Lorcana", year: "2023", genre: "TCG", rating: "★★★★★", poster: "img/lorcana.jpg", posterBroken: false, emoji: "✨", note: "Gorgeous storybook artwork on every card." },
+            { slug: "lol-cards", shortTitle: "RIFTBOUND", title: "League of Legends Cards", year: "2025", genre: "TCG", rating: "★★★★☆", poster: "img/lol.jpg", posterBroken: false, emoji: "⚔️", note: "Collecting favorite champions and shiny foils." },
+            { slug: "photocards", shortTitle: "PHOTOCARDS", title: "K-Pop Photocards", year: "Y2K", genre: "Binder", rating: "★★★★★", poster: "img/kpop.jpg", posterBroken: false, emoji: "📸", note: "Decorating toploaders with stickers and keeping them in my orange binder!" }
           ]
         },
         {
           id: "fandoms",
           shortName: "Fandoms",
+          emoji: "💬",
           title: "Geek about my fandoms",
           items: [
-            { slug: "boynextdoor", shortTitle: "BOYNEXTDOOR", title: "BOYNEXTDOOR", year: "2023", genre: "K-Pop", rating: "★★★★★", note: "Cozy next-door concept, fun stages, and the inspiration for this whole site!" },
-            { slug: "newjeans", shortTitle: "NEWJEANS", title: "NewJeans", year: "2022", genre: "K-Pop", rating: "★★★★★", note: "Peak Y2K aesthetics, dreamy tracks, and retro web design inspo." },
-            { slug: "illit", shortTitle: "ILLIT", title: "ILLIT", year: "2024", genre: "K-Pop", rating: "★★★★★", note: "Tick-Tack is literally on my cassette deck right now!" },
-            { slug: "dc-comics", shortTitle: "RED HOOD", title: "DC / Jason Todd", year: "2005", genre: "Comics", rating: "★★★★★", note: "Batfamily lore and late-night comic deep dives." }
+            { slug: "boynextdoor", shortTitle: "BOYNEXTDOOR", title: "BOYNEXTDOOR", year: "2023", genre: "K-Pop", rating: "★★★★★", poster: "img/bnd.jpg", posterBroken: false, emoji: "🚪", note: "Cozy next-door concept, fun stages, and the inspiration for this whole site!" },
+            { slug: "newjeans", shortTitle: "NEWJEANS", title: "NewJeans", year: "2022", genre: "K-Pop", rating: "★★★★★", poster: "img/njz.jpg", posterBroken: false, emoji: "🐰", note: "Peak Y2K aesthetics, dreamy tracks, and retro web design inspo." },
+            { slug: "f1", shortTitle: "F1", title: "Formula 1", year: "Racing", genre: "Motorsport", rating: "★★★★★", poster: "img/f1.jpg", posterBroken: false, emoji: "🏎️", note: "Lights out and away we go! Race weekends, pit strategies, and high-speed drama." },
+            { slug: "angel-engine", shortTitle: "ANGEL ENGINE", title: "Angel Engine", year: "Analog", genre: "Horror / Lore", rating: "★★★★★", poster: "img/angel-engine.jpg", posterBroken: false, emoji: "👁️", note: "Creepy, atmospheric analog-horror lore and late-night deep dives." }
           ]
         }
       ],
       photos: [
-        { name: "Jason Todd",      img: "img/jason.jpg",  fact: "Write your fun fact here" },
-        { name: "Claire Redfield", img: "img/claire.jpg", fact: "Write your fun fact here" },
-        { name: "George Harrison", img: "img/george.jpg", fact: "Write your fun fact here" },
-        { name: "Olivia Rodrigo",  img: "img/olivia.jpg", fact: "Write your fun fact here" }
+        { name: "Photo 1", img: "img/photo1.jpg", fact: "" },
+        { name: "Photo 2", img: "img/photo2.jpg", fact: "" },
+        { name: "Photo 3", img: "img/photo3.jpg", fact: "" },
+        { name: "Photo 4", img: "img/photo4.jpg", fact: "" },
+        { name: "Photo 5", img: "img/photo5.jpg", fact: "" },
+        { name: "Photo 6", img: "img/photo6.jpg", fact: "" },
+        { name: "Photo 7", img: "img/photo7.jpg", fact: "" },
+        { name: "Photo 8", img: "img/photo8.jpg", fact: "" },
+        { name: "Photo 9", img: "img/photo9.jpg", fact: "" }
       ],
       skills: [
-        { title: "HTML", detail: "The structure of a page: headings, tables, images and links." },
-        { title: "CSS", detail: "Colors and layout, using Flexbox and Grid." },
-        { title: "GitHub", detail: "Saving my code and sharing it online." }
+        { emoji: "🧱", title: "HTML", detail: "The structure of a page: headings, tables, images and links." },
+        { emoji: "🎨", title: "CSS", detail: "Colors and layout, using Flexbox and Grid." },
+        { emoji: "🐙", title: "GitHub", detail: "Saving my code and sharing it online." }
       ]
     };
   },
@@ -544,7 +658,7 @@ Vue.createApp({
   },
   methods: {
     petClick() {
-      const lines = ["meow~ ★", "hydrated? ★", "who's there?", "purr~ ♪", "check my shelf!"];
+      const lines = ["meow~ ★", "hydrated? ★", "who's there? 🚪", "purr~ ♪", "check my shelf!"];
       this.petBubble = lines[this.petIdx % lines.length];
       this.petIdx++;
       this.petHopping = false;
