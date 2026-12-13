@@ -59,7 +59,7 @@
               <div class="tag-chips">
                 <span class="chip">📍 Next Door</span>
                 <span class="chip">💻 CS &amp; Forensics</span>
-                <span class="chip">🎧 Cozy Y2K</span>
+                <span class="chip">🎧 Listening to BND &amp; NJZ</span>
               </div>
             </div>
           </div>
@@ -381,24 +381,24 @@
         <div class="window-body">
           <div class="stamp-grid">
             <div class="stamp-card">
-              <div class="stamp-kicker">🎧 On Repeat</div>
+              <div class="stamp-kicker">On Repeat</div>
               <div class="stamp-val">{{ playlist[track].title }}</div>
               <div class="stamp-sub">{{ playing ? 'Playing on the deck ♪' : 'Queued on cassette' }}</div>
             </div>
             <div class="stamp-card">
-              <div class="stamp-kicker">🎬 Watching</div>
+              <div class="stamp-kicker">Watching</div>
               <div class="stamp-val">Project Hail Mary</div>
               <div class="stamp-sub">Plus cozy Narnia rewatches</div>
             </div>
             <div class="stamp-card">
-              <div class="stamp-kicker">🎮 Playing</div>
-              <div class="stamp-val">Minecraft &amp; Stardew</div>
-              <div class="stamp-sub">Building cozy cottages</div>
+              <div class="stamp-kicker">Playing</div>
+              <div class="stamp-val">Rolbox &amp; Stardew</div>
+              <div class="stamp-sub">Building cozy cottages and playing scary games</div>
             </div>
             <div class="stamp-card">
-              <div class="stamp-kicker">🔋 Cozy Battery</div>
-              <div class="stamp-val">88% Charged ★</div>
-              <div class="battery-bar" aria-label="Cozy battery 88 percent">
+              <div class="stamp-kicker">Cozy Battery</div>
+              <div class="stamp-val">67% Charged ★</div>
+              <div class="battery-bar" aria-label="Cozy battery 67 percent">
                 <div class="battery-fill"></div>
               </div>
             </div>
@@ -409,7 +409,7 @@
     </section>
 
     <modal v-if="open === 'about'" title="about_me.txt" @close="open = null">
-      <h3 class="modal-h">Education / achievements</h3>
+      <h3 class="modal-h">Education</h3>
       <p class="hint-left">Tap a card to see more.</p>
       <div class="card-list">
         <click-card v-for="e in education" :key="e.title" :title="e.title" :sub="e.sub" :detail="e.detail" :emoji="e.emoji"></click-card>
