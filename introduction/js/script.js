@@ -1,8 +1,23 @@
 const FORMSPREE_URL = "https://formspree.io/f/xaejqzvg";
 
 const PLAYLIST = [
+  { title: "BOYNEXTDOOR - 123-78", file: "audio/BOYNEXTDOOR - 123-78.mp3" },
+  { title: "BOYNEXTDOOR - But I Like You", file: "audio/BOYNEXTDOOR - But I Like You.mp3" },
+  { title: "BOYNEXTDOOR - Count To Love", file: "audio/BOYNEXTDOOR - Count To Love.mp3" },
+  { title: "BOYNEXTDOOR - IF I SAY, I LOVE YOU", file: "audio/BOYNEXTDOOR - IF I SAY, I LOVE YOU.mp3" },
+  { title: "BOYNEXTDOOR - One and Only", file: "audio/BOYNEXTDOOR - One and Only.mp3" },
+  { title: "BOYNEXTDOOR - Serenade", file: "audio/BOYNEXTDOOR - Serenade.mp3" },
+  { title: "BOYNEXTDOOR - So let's go see the stars", file: "audio/BOYNEXTDOOR - So let's go see the stars.mp3" },
+  { title: "ILLIT - Cherish (My Love)", file: "audio/ILLIT - Cherish (My Love).mp3" },
   { title: "ILLIT - Tick-Tack", file: "audio/ILLIT - Tick-Tack.mp3" },
-  { title: "Song two", file: "audio/song2.mp3" }
+  { title: "NewJeans - Attention", file: "audio/NewJeans - Attention.mp3" },
+  { title: "NewJeans - Bubble Gum", file: "audio/NewJeans - Bubble Gum.mp3" },
+  { title: "NewJeans - Ditto", file: "audio/NewJeans - Ditto.mp3" },
+  { title: "NewJeans - ETA", file: "audio/NewJeans - ETA.mp3" },
+  { title: "NewJeans - How Sweet", file: "audio/NewJeans - How Sweet.mp3" },
+  { title: "NewJeans - Hype Boy", file: "audio/NewJeans - Hype Boy.mp3" },
+  { title: "NewJeans - OMG", file: "audio/NewJeans - OMG.mp3" },
+  { title: "NewJeans - Supernatural", file: "audio/NewJeans - Supernatural.mp3" }
 ];
 
 const GREETING = "Hi!~ You can call me Gab :]";
@@ -342,9 +357,9 @@ const Survey = {
           { text: "Chill and a bit moody", vibe: "night" } ] }
       ],
       results: {
-        cozy:  { title: "Next-door vibe",  text: "You are the friendly one next door. Warm, fun, and easy to talk to." },
-        bunny: { title: "Bunny Y2K vibe",  text: "You are soft, stylish, and always a little dreamy." },
-        night: { title: "Night owl vibe",  text: "You are calm, cozy, and at your best late at night." }
+        cozy:  { emoji: "🚪", title: "Next-door vibe",  text: "You are the friendly one next door. Warm, fun, and easy to talk to." },
+        bunny: { emoji: "🐰", title: "Bunny Y2K vibe",  text: "You are soft, stylish, and always a little dreamy." },
+        night: { emoji: "🌙", title: "Night owl vibe",  text: "You are calm, cozy, and at your best late at night." }
       }
     };
   },
@@ -404,13 +419,14 @@ Vue.createApp({
       petIdx: 0,
 
       education: [
-        { title: "College", sub: "Asia Pacific College", detail: "BS in Computer Science with Specialization in Cybersecurity and Forensics" },
-        { title: "Senior high school", sub: "Pasay City National Science High School", detail: "STEM strand" }
+        { emoji: "🎓", title: "College", sub: "Asia Pacific College", detail: "BS in Computer Science with Specialization in Cybersecurity and Forensics" },
+        { emoji: "🏫", title: "Senior high school", sub: "Pasay City National Science High School", detail: "STEM strand" }
       ],
       hobbies: [
         {
           id: "movies",
           shortName: "Watchlist",
+          emoji: "🎬",
           title: "Watch movies, series and YouTube",
           items: [
             {
@@ -422,6 +438,7 @@ Vue.createApp({
               rating: "★★★★★",
               poster: "img/barbie.jpg",
               posterBroken: false,
+              emoji: "💖",
               note: "Pink, camp, hilarious, and unexpectedly emotional. Peak comfort movie!",
               quote: "Hi Barbie!"
             },
@@ -434,6 +451,7 @@ Vue.createApp({
               rating: "★★★★★",
               poster: "img/phm.jpg",
               posterBroken: false,
+              emoji: "🚀",
               note: "Space, clever problem-solving, and the most wholesome sci-fi friendship ever.",
               quote: "Fist my bump! ✦"
             },
@@ -446,6 +464,7 @@ Vue.createApp({
               rating: "★★★★★",
               poster: "img/stand-by-me.jpg",
               posterBroken: false,
+              emoji: "🌲",
               note: "Nostalgic summer adventure and one of the best friendship stories ever told.",
               quote: "I never had any friends later on like the ones I had when I was twelve."
             },
@@ -458,6 +477,7 @@ Vue.createApp({
               rating: "★★★★★",
               poster: "img/anastasia.jpg",
               posterBroken: false,
+              emoji: "👑",
               note: "Once Upon a December still gives me chills every single time.",
               quote: "Together in Paris!"
             }
@@ -466,6 +486,7 @@ Vue.createApp({
         {
           id: "games",
           shortName: "Games",
+          emoji: "🎮",
           title: "Play video games",
           items: [
             {
@@ -477,6 +498,7 @@ Vue.createApp({
               rating: "★★★★★",
               poster: "img/re2.jpg",
               posterBroken: false,
+              emoji: "🔦",
               note: "Claire Redfield forever! Tense, atmospheric, and endlessly replayable.",
               quote: "I'm not leaving anyone behind."
             },
@@ -489,6 +511,7 @@ Vue.createApp({
               rating: "★★★★★",
               poster: "img/life-is-strange.jpg",
               posterBroken: false,
+              emoji: "🦋",
               note: "Indie soundtrack, Arcadia Bay autumn vibes, and choices that stay with you.",
               quote: "This action will have consequences..."
             },
@@ -501,6 +524,7 @@ Vue.createApp({
               rating: "★★★★★",
               poster: "img/alice.jpg",
               posterBroken: false,
+              emoji: "🃏",
               note: "Stunning gothic Wonderland art direction and unforgettable combat.",
               quote: "Every adventure requires a first step."
             },
@@ -513,6 +537,7 @@ Vue.createApp({
               rating: "★★★★★",
               poster: "img/edith-finch.jpg",
               posterBroken: false,
+              emoji: "🏠",
               note: "Short, poetic, and one of the most creative storytelling games ever made.",
               quote: "What remains is the story."
             }
@@ -521,6 +546,7 @@ Vue.createApp({
         {
           id: "books",
           shortName: "Books",
+          emoji: "📚",
           title: "Read fiction and non-fiction",
           items: [
             {
@@ -532,6 +558,7 @@ Vue.createApp({
               rating: "★★★★★",
               poster: "img/harry-potter.jpg",
               posterBroken: false,
+              emoji: "🪄",
               note: "Magical world-building, Hogwarts coziness, and a childhood classic.",
               quote: "Happiness can be found, even in the darkest of times, if one only remembers to turn on the light."
             },
@@ -544,6 +571,7 @@ Vue.createApp({
               rating: "★★★★★",
               poster: "img/percy-jackson.jpg",
               posterBroken: false,
+              emoji: "⚡",
               note: "Funny, fast-paced, and nostalgic Greek mythology adventures.",
               quote: "Look, I didn't want to be a half-blood."
             },
@@ -556,6 +584,7 @@ Vue.createApp({
               rating: "★★★★★",
               poster: "img/lio.jpg",
               posterBroken: false,
+              emoji: "⛵",
               note: "Fascinating history of global trade routes, galleons, and connected worlds.",
               quote: "History woven across oceans."
             },
@@ -568,6 +597,7 @@ Vue.createApp({
               rating: "★★★★★",
               poster: "img/secret-garden.jpg",
               posterBroken: false,
+              emoji: "🌿",
               note: "Gentle, blooming, and one of the coziest classic stories ever written.",
               quote: "Where you tend a rose, a thistle cannot grow."
             }
@@ -576,41 +606,43 @@ Vue.createApp({
         {
           id: "cards",
           shortName: "Cards",
+          emoji: "🃏",
           title: "Collect cards",
           items: [
-            { slug: "pokemon", shortTitle: "POKÉMON", title: "Pokémon TCG", year: "1996", genre: "TCG", rating: "★★★★★", poster: "img/pokemon.jpg", posterBroken: false, note: "Hunting cute illustration rares and organizing binder pages." },
-            { slug: "lorcana", shortTitle: "LORCANA", title: "Disney Lorcana", year: "2023", genre: "TCG", rating: "★★★★★", poster: "img/lorcana.jpg", posterBroken: false, note: "Gorgeous storybook artwork on every card." },
-            { slug: "lol-cards", shortTitle: "RIFTBOUND", title: "League of Legends Cards", year: "2025", genre: "TCG", rating: "★★★★☆", poster: "img/lol.jpg", posterBroken: false, note: "Collecting favorite champions and shiny foils." },
-            { slug: "photocards", shortTitle: "PHOTOCARDS", title: "K-Pop Photocards", year: "Y2K", genre: "Binder", rating: "★★★★★", poster: "img/kpop.jpg", posterBroken: false, note: "Decorating toploaders with stickers and keeping them in my orange binder!" }
+            { slug: "pokemon", shortTitle: "POKÉMON", title: "Pokémon TCG", year: "1996", genre: "TCG", rating: "★★★★★", poster: "img/pokemon.jpg", posterBroken: false, emoji: "⚡", note: "Hunting cute illustration rares and organizing binder pages." },
+            { slug: "lorcana", shortTitle: "LORCANA", title: "Disney Lorcana", year: "2023", genre: "TCG", rating: "★★★★★", poster: "img/lorcana.jpg", posterBroken: false, emoji: "✨", note: "Gorgeous storybook artwork on every card." },
+            { slug: "lol-cards", shortTitle: "RIFTBOUND", title: "League of Legends Cards", year: "2025", genre: "TCG", rating: "★★★★☆", poster: "img/lol.jpg", posterBroken: false, emoji: "⚔️", note: "Collecting favorite champions and shiny foils." },
+            { slug: "photocards", shortTitle: "PHOTOCARDS", title: "K-Pop Photocards", year: "Y2K", genre: "Binder", rating: "★★★★★", poster: "img/kpop.jpg", posterBroken: false, emoji: "📸", note: "Decorating toploaders with stickers and keeping them in my orange binder!" }
           ]
         },
         {
           id: "fandoms",
           shortName: "Fandoms",
+          emoji: "💬",
           title: "Geek about my fandoms",
           items: [
-            { slug: "boynextdoor", shortTitle: "BOYNEXTDOOR", title: "BOYNEXTDOOR", year: "2023", genre: "K-Pop", rating: "★★★★★", poster: "img/bnd.jpg", posterBroken: false, note: "Cozy next-door concept, fun stages, and the inspiration for this whole site!" },
-            { slug: "newjeans", shortTitle: "NEWJEANS", title: "NewJeans", year: "2022", genre: "K-Pop", rating: "★★★★★", poster: "img/njz.jpg", posterBroken: false, note: "Peak Y2K aesthetics, dreamy tracks, and retro web design inspo." },
-            { slug: "f1", shortTitle: "F1", title: "Formula 1", year: "Racing", genre: "Motorsport", rating: "★★★★★", poster: "img/f1.jpg", posterBroken: false, note: "Lights out and away we go! Race weekends, pit strategies, and high-speed drama." },
-            { slug: "angel-engine", shortTitle: "ANGEL ENGINE", title: "Angel Engine", year: "Analog", genre: "Horror / Lore", rating: "★★★★★", poster: "img/angel-engine.jpg", posterBroken: false, note: "Creepy, atmospheric analog-horror lore and late-night deep dives." }
+            { slug: "boynextdoor", shortTitle: "BOYNEXTDOOR", title: "BOYNEXTDOOR", year: "2023", genre: "K-Pop", rating: "★★★★★", poster: "img/bnd.jpg", posterBroken: false, emoji: "🚪", note: "Cozy next-door concept, fun stages, and the inspiration for this whole site!" },
+            { slug: "newjeans", shortTitle: "NEWJEANS", title: "NewJeans", year: "2022", genre: "K-Pop", rating: "★★★★★", poster: "img/njz.jpg", posterBroken: false, emoji: "🐰", note: "Peak Y2K aesthetics, dreamy tracks, and retro web design inspo." },
+            { slug: "f1", shortTitle: "F1", title: "Formula 1", year: "Racing", genre: "Motorsport", rating: "★★★★★", poster: "img/f1.jpg", posterBroken: false, emoji: "🏎️", note: "Lights out and away we go! Race weekends, pit strategies, and high-speed drama." },
+            { slug: "angel-engine", shortTitle: "ANGEL ENGINE", title: "Angel Engine", year: "Analog", genre: "Horror / Lore", rating: "★★★★★", poster: "img/angel-engine.jpg", posterBroken: false, emoji: "👁️", note: "Creepy, atmospheric analog-horror lore and late-night deep dives." }
           ]
         }
       ],
       photos: [
-        { name: "Photo 1", img: "img/photo1.jpg", fact: "wow sipag" },
-        { name: "Photo 2", img: "img/photo2.jpg", fact: "kunwari nag-eencode" },
-        { name: "Photo 3", img: "img/photo3.jpg", fact: "ay tumalsik ung bola" },
-        { name: "Photo 4", img: "img/photo4.jpg", fact: "pretty garden" },
-        { name: "Photo 5", img: "img/photo5.jpg", fact: "nakauwi kasama si teddy" },
-        { name: "Photo 6", img: "img/photo6.jpg", fact: "saur young" },
-        { name: "Photo 7", img: "img/photo7.jpg", fact: "final destination yarn" },
-        { name: "Photo 8", img: "img/photo8.jpg", fact: "dog-dog dog-dog" },
-        { name: "Photo 9", img: "img/photo9.jpg", fact: "wag po pls" }
+        { name: "Photo 1", img: "img/photo1.jpg", fact: "" },
+        { name: "Photo 2", img: "img/photo2.jpg", fact: "" },
+        { name: "Photo 3", img: "img/photo3.jpg", fact: "" },
+        { name: "Photo 4", img: "img/photo4.jpg", fact: "" },
+        { name: "Photo 5", img: "img/photo5.jpg", fact: "" },
+        { name: "Photo 6", img: "img/photo6.jpg", fact: "" },
+        { name: "Photo 7", img: "img/photo7.jpg", fact: "" },
+        { name: "Photo 8", img: "img/photo8.jpg", fact: "" },
+        { name: "Photo 9", img: "img/photo9.jpg", fact: "" }
       ],
       skills: [
-        { title: "HTML", detail: "The structure of a page: headings, tables, images and links." },
-        { title: "CSS", detail: "Colors and layout, using Flexbox and Grid." },
-        { title: "GitHub", detail: "Saving my code and sharing it online." }
+        { emoji: "🧱", title: "HTML", detail: "The structure of a page: headings, tables, images and links." },
+        { emoji: "🎨", title: "CSS", detail: "Colors and layout, using Flexbox and Grid." },
+        { emoji: "🐙", title: "GitHub", detail: "Saving my code and sharing it online." }
       ]
     };
   },
