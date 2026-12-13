@@ -668,7 +668,7 @@ Vue.createApp({
     audioEl.addEventListener("ended", () => { this.nextTrack(); });
     audioEl.addEventListener("error", () => {
       this.playing = false;
-      this.audioMsg = "Music file not found. Check the audio folder and names in script.js.";
+      this.audioMsg = "Music file not found.";
     });
   },
   methods: {
