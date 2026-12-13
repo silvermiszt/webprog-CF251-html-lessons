@@ -593,3 +593,12 @@ a { color: inherit; }
   html { scroll-behavior: auto; }
   .ticker-track, .cursor, .hero-window, .cassette-window, .gab-modal, .overlay { animation: none; }
 }
+footer a, .retro-body a {
+  color: var(--text);
+  text-decoration: underline wavy var(--accent);
+  text-underline-offset: 4px;
+}
+footer a:hover, .retro-body a:hover {
+  background: var(--highlight);
+  color: #1F3A5F;
+}
