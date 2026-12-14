@@ -655,15 +655,13 @@ Vue.createApp({
         { title: "HTML", detail: "The structure of a page: headings, tables, images and links" },
         { title: "CSS", detail: "Colors and layout, using Flexbox and Grid" },
         { title: "GitHub", detail: "Saving my code and sharing it online" }
-      ]
-    };
-  },
+      ],
 
       credits: [
         { title: "Web Development",
           items: [
-            { label: "W3Schools Tutorials", url: "https://www.w3schools.com/", text: "main reference for learning HTML, CSS, GitHub" }
-            { label: "Bootstrap 5", url: "https://getbootstrap.com/docs/5.3/", text: "base styles" },
+            { label: "W3Schools Tutorials", url: "https://www.w3schools.com/", text: "main reference for learning HTML, CSS, GitHub" },
+            { label: "GitHub", url: "https://github.com/silvermiszt/webprog-CF251-html-lessons", text: "upload my code and run my website" },
             {
               links: [
                 { label: "Vue Components", url: "https://vuejs.org/guide/essentials/component-basics.html" },
@@ -673,7 +671,8 @@ Vue.createApp({
             },
             {
               links: [
-                { label: "localStorage", url: "C:\Users\USER\Pictures\image" },
+                { label: "localStorage", url: "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" },
+                { label: "IntersectionObserver", url: "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API" }
               ],
               text: "for theme preferences, guestbook notes/stickers, and nav highlighting"
             },
@@ -696,7 +695,7 @@ Vue.createApp({
             { label: "Claude (Anthropic)", url: "https://claude.ai/share/c4cf46f5-c25d-43fe-a4f3-907f518abf91", text: "helped me plan the design, write and fix the code, and explain how it works. I tested and edited the code myself" },
             { label: "W3Schools", url: "https://www.w3schools.com/", text: "served as a learning reference for HTML, CSS, JavaScript, and Vue.js" },
             { label: "GitHub", url: "https://github.com/silvermiszt/webprog-CF251-html-lessons", text: "HTML lessons and coursework reference" },
-            { label: "Khan Academy", url: "https://www.khanacademy.org/profile/me/", text: "coding shapes and colors" }
+            { label: "Khan Academy", url: "https://www.khanacademy.org/", text: "coding shapes and colors" }
           ]
         },
         {
@@ -714,8 +713,8 @@ Vue.createApp({
             { text: "All music featured on this website is credited to its respective artists, composers, producers, and copyright holders" },
             { text: "All credits and rights belong to their respective owners" }
           ]
-        }
-      ],
+        };
+      },
   
   computed: {
     shortTitle() {
@@ -723,6 +722,7 @@ Vue.createApp({
       return t.length > 20 ? t.slice(0, 19) + "…" : t;
     }
   },
+      
   mounted() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       this.typed = GREETING;
