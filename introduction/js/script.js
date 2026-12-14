@@ -417,7 +417,6 @@ const Survey = {
           <p v-if="!allAnswered" class="hint" style="margin-top:.8rem">Answer all 3 questions first.</p>
         </div>
         <div v-else class="result">
-          <div class="big-emoji">{{ results[winner].emoji }}</div>
           <h3>{{ results[winner].title }}</h3>
           <p>{{ results[winner].text }}</p>
           <button class="btn-pill outline" type="button" @click="reset">Try again</button>

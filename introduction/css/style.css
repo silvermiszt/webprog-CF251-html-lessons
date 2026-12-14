@@ -266,7 +266,7 @@ a { color: inherit; }
   background: var(--surface); padding: 2px; display: flex; align-items: center;
 }
 .battery-fill {
-  height: 100%; width: 88%; border-radius: 999px;
+  height: 100%; width: 67%; border-radius: 999px;
   background: linear-gradient(90deg, #69C46C, #B5EBD6, #F7C948);
 }
 
@@ -616,13 +616,4 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .ticker-track, .cursor, .hero-window, .cassette-window, .gab-modal, .overlay { animation: none; }
-}
-footer a, .retro-body a {
-  color: var(--text);
-  text-decoration: underline wavy var(--accent);
-  text-underline-offset: 4px;
-}
-footer a:hover, .retro-body a:hover {
-  background: var(--highlight);
-  color: #1F3A5F;
 }
