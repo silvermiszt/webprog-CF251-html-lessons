@@ -713,8 +713,10 @@ Vue.createApp({
             { text: "All music featured on this website is credited to its respective artists, composers, producers, and copyright holders" },
             { text: "All credits and rights belong to their respective owners" }
           ]
-        };
-      },
+        }          
+      ]           
+    };             
+  },
   
   computed: {
     shortTitle() {
