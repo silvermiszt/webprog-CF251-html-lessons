@@ -536,6 +536,14 @@
       <h3 class="modal-h">Mailbox</h3>
       <mail-letter></mail-letter>
     </modal>
+    
+    <modal v-if="open === 'credits'" title="credits.txt" @close="open = null">
+      <h3 class="modal-h">Resources &amp; Credits</h3>
+      <p class="hint-left">Sources, tools, and media used for this site. Tap one to see more.</p>
+      <div class="card-list">
+        <credit-card v-for="c in credits" :key="c.title" :title="c.title" :items="c.items"></credit-card>
+      </div>
+    </modal>
 
     <section id="guestbook" class="section alt">
       <h2>Guestbook</h2>
@@ -549,16 +557,12 @@
     </section>
 
   </main>
-
-  <footer class="text-center py-3">
-    Made by Gab ✦
-    <a href="https://claude.ai/share/c4cf46f5-c25d-43fe-a4f3-907f518abf91" target="_blank" rel="noopener">AI</a>,
-    <a href="https://getbootstrap.com" target="_blank" rel="noopener">Bootstrap</a>,
-    <a href="https://ph.pinterest.com" target="_blank" rel="noopener">Pinterest</a>,
-    <a href="https://fonts.google.com" target="_blank" rel="noopener">Google Fonts</a>
-    <a href="https://formspree.io" target="_blank" rel="noopener">Formspree</a>
-    and <a href="https://vuejs.org" target="_blank" rel="noopener">Vue</a>
-  </footer>
+  
+    <footer class="footer">
+      Made by Gab ✦
+      <button class="footer-link" type="button" @click="open = 'credits'">Resources &amp; Credits</button>
+    </footer>
+  </main>
   <button id="to-top" class="to-top" type="button" aria-label="Back to top">↑</button>
 
   <script src="https://unpkg.com/vue@3.4.21/dist/vue.global.prod.js"></script>
