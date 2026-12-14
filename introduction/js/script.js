@@ -72,6 +72,35 @@ const ClickCard = {
     </button>`
 };
 
+const CreditCard = {
+  props: ["title", "items"],
+  data() { return { open: false }; },
+  template: `
+    <div class="click-card" :class="{ open: open }">
+      <button class="cc-head-btn" type="button" :aria-expanded="open" @click="open = !open">
+        <span class="cc-text"><b>{{ title }}</b></span>
+        <span class="cc-plus">{{ open ? '−' : '+' }}</span>
+      </button>
+      <div v-if="open" class="cc-detail">
+        <ul class="credit-list">
+          <li v-for="(item, idx) in items" :key="idx">
+            <template v-if="item.links">
+              <template v-for="(lk, li) in item.links" :key="li">
+                <a :href="lk.url" target="_blank" rel="noopener">{{ lk.label }}</a><span v-if="li < item.links.length - 1">, </span>
+              </template>
+              <span v-if="item.text"> {{ item.text }}</span>
+            </template>
+            <template v-else-if="item.url">
+              <a :href="item.url" target="_blank" rel="noopener">{{ item.label }}</a>
+              <span v-if="item.text"> {{ item.text }}</span>
+            </template>
+            <span v-else>{{ item.text }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>`
+};
+
 const PhotoCard = {
   props: ["photo"],
   data() { return { flipped: false, broken: false }; },
@@ -400,7 +429,7 @@ const Survey = {
 const audioEl = new Audio();
 
 Vue.createApp({
-  components: { Modal, ClickCard, PhotoCard, MailLetter, Guestbook, Survey },
+  components: { Modal, ClickCard, CreditCard, PhotoCard, MailLetter, Guestbook, Survey },
   data() {
     return {
       open: null,
@@ -607,7 +636,7 @@ Vue.createApp({
             { slug: "boynextdoor", shortTitle: "BOYNEXTDOOR", title: "BOYNEXTDOOR", year: "2023", genre: "K-Pop", rating: "★★★★★", poster: "img/bnd.jpg", posterBroken: false, note: "Cozy next-door concept, fun stages, and the inspiration for this whole site!" },
             { slug: "newjeans", shortTitle: "NEWJEANS", title: "NewJeans", year: "2022", genre: "K-Pop", rating: "★★★★★", poster: "img/njz.jpg", posterBroken: false, note: "Peak Y2K aesthetics, dreamy tracks, and retro web design inspo." },
             { slug: "f1", shortTitle: "F1", title: "Formula 1", year: "Racing", genre: "Motorsport", rating: "★★★★★", poster: "img/f1.jpg", posterBroken: false, note: "Lights out and away we go! Race weekends, pit strategies, and high-speed drama." },
-            { slug: "angel-engine", shortTitle: "ANGEL ENGINE", title: "Angel Engine", year: "Analog", genre: "Horror / Lore", rating: "★★★★★", poster: "img/angel-engine.jpg", posterBroken: false, note: "Creepy, atmospheric analog-horror lore and late-night deep dives." }
+            { slug: "angel-engine", shortTitle: "ANGEL ENGINE", title: "Angel Engine", year: "2025", genre: "Horror / Lore", rating: "★★★★★", poster: "img/angel-engine.jpg", posterBroken: false, note: "Creepy, atmospheric analog-horror lore and late-night deep dives." }
           ]
         }
       ],
@@ -623,12 +652,71 @@ Vue.createApp({
         { name: "Photo 9", img: "img/photo9.jpg", fact: "wag pls" }
       ],
       skills: [
-        { title: "HTML", detail: "The structure of a page: headings, tables, images and links." },
-        { title: "CSS", detail: "Colors and layout, using Flexbox and Grid." },
-        { title: "GitHub", detail: "Saving my code and sharing it online." }
+        { title: "HTML", detail: "The structure of a page: headings, tables, images and links" },
+        { title: "CSS", detail: "Colors and layout, using Flexbox and Grid" },
+        { title: "GitHub", detail: "Saving my code and sharing it online" }
       ]
     };
   },
+
+      credits: [
+        { title: "Web Development",
+          items: [
+            { label: "W3Schools Tutorials", url: "https://www.w3schools.com/", text: "main reference for learning HTML, CSS, GitHub" }
+            { label: "Bootstrap 5", url: "https://getbootstrap.com/docs/5.3/", text: "base styles" },
+            {
+              links: [
+                { label: "Vue Components", url: "https://vuejs.org/guide/essentials/component-basics.html" },
+                { label: "List Rendering", url: "https://vuejs.org/guide/essentials/list.html" }
+              ],
+              text: "for the gallery and hobbies"
+            },
+            {
+              links: [
+                { label: "localStorage", url: "C:\Users\USER\Pictures\image" },
+              ],
+              text: "for theme preferences, guestbook notes/stickers, and nav highlighting"
+            },
+            { label: "Google Fonts", url: "https://fonts.google.com/", text: "for Fredoka and DotGothic16" },
+            { label: "Formspree", url: "https://formspree.io/", text: "for the private mailbox form" }
+          ]
+        },
+        {
+          title: "Photos, Stickers, and Music",
+          items: [
+            { label: "Pinterest", url: "https://ph.pinterest.com/", text: "for Y2K design inspiration and the BOYNEXTDOOR, NewJeans, and ILLIT sticker sheets. Credit to the original artists" },
+            { text: "Profile and gallery photos were supplied by me" },
+            { label: "Google Images & Pinterest", url: "https://ph.pinterest.com/", text: "for movie posters, game covers, book covers, card photos, and fandom pictures" },
+            { text: "Cassette playlist tracks by BOYNEXTDOOR, ILLIT, and NewJeans" }
+          ]
+        },
+        {
+          title: "AI Assistance & Learning Resources",
+          items: [
+            { label: "Claude (Anthropic)", url: "https://claude.ai/share/c4cf46f5-c25d-43fe-a4f3-907f518abf91", text: "helped me plan the design, write and fix the code, and explain how it works. I tested and edited the code myself" },
+            { label: "W3Schools", url: "https://www.w3schools.com/", text: "served as a learning reference for HTML, CSS, JavaScript, and Vue.js" },
+            { label: "GitHub", url: "https://github.com/silvermiszt/webprog-CF251-html-lessons", text: "HTML lessons and coursework reference" },
+            { label: "Khan Academy", url: "https://www.khanacademy.org/profile/me/", text: "coding shapes and colors" }
+          ]
+        },
+        {
+          title: "Validation Tools",
+          items: [
+            { label: "W3C HTML Validator", url: "https://validator.w3.org/nu/" },
+            { label: "W3C CSS Validator", url: "https://jigsaw.w3.org/css-validator/" },
+            { label: "Responsive Test Tool", url: "https://responsivetesttool.com/" }
+          ]
+        },
+        {
+          title: "Acknowledgements",
+          items: [
+            { text: "Personal photographs featured on this website were provided by me, family, and friends. All photographs, graphics, stickers, and other visual materials are credited to their respective owners and creators" },
+            { text: "All music featured on this website is credited to its respective artists, composers, producers, and copyright holders" },
+            { text: "All credits and rights belong to their respective owners" }
+          ]
+        }
+      ],
+  
   computed: {
     shortTitle() {
       const t = this.playlist[this.track].title;
